@@ -36,7 +36,10 @@ def run():
                     for f in v['files']}
     else:
         session.headers['X-Api-Token'] = token
-        versions = {v['name']: v['id'] for v in request(cf+'/game/versions')}
+        catalog = request(cf+'/game/versions')
+        versions = {v['name']: v['id'] for v in catalog}
+        print([v for v in catalog if v['name'] in ('1.18.2','1.16.5','Server','Fabric') or v['id']==9016])
+        print([(v['name'],v['id'],v['gameVersionTypeID']) for v in catalog if v['name'] in ('Forge','NeoForge') or any('-mc'+v['name']+'.jar' in p.name for p in Path('jars').glob('*.jar'))])
     jobs = []
     for path in sorted(Path('jars').glob('*.jar')):
         match = re.fullmatch(r'craftable-slimeball-([0-9.]+)-(fabric|forge|neoforge)-mc([0-9.]+)\.jar', path.name)
