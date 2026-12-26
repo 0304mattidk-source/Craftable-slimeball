@@ -1,0 +1,60 @@
+name: Publish All
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: GitHub release tag
+        default: v1.1.0
+        required: true
+      platform:
+        type: choice
+        options: [both, modrinth, curseforge]
+      only:
+        description: Optional exact JAR filename
+        required: false
+      live:
+        description: Upload as beta (unchecked = preview)
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+      live:
+        type: boolean
+        required: true
+    secrets:
+      MODRINTH_TOKEN:
+        required: true
+      CURSEFORGE_TOKEN:
+        required: true
+permissions:
+  contents: read
+concurrency: publish-mod
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [modrinth, curseforge]
+    env:
+      TAG: ${{ inputs.tag }}
+      PLATFORM: ${{ matrix.platform }}
+      SELECTED: ${{ inputs.platform || 'both' }}
+    steps:
+      - uses: actions/checkout@v4
+      - if: env.SELECTED == 'both' || env.SELECTED == env.PLATFORM
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release download "$TAG" --pattern '*.jar' --dir jars
+          python3 -m pip install requests
+      - if: env.SELECTED == 'both' || env.SELECTED == env.PLATFORM
+        env:
+          TOKEN: ${{ secrets[format('{0}_TOKEN', matrix.platform)] }}
+          LIVE: ${{ inputs.live }}
+          ONLY: ${{ inputs.only }}
+        run: python3 publish.py

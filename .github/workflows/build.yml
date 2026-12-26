@@ -45,3 +45,13 @@ jobs:
         run: |
           test -f "jars/craftable-slimeball-${GITHUB_REF_NAME#v}-fabric-mc1.21.1.jar"
           gh release create "$GITHUB_REF_NAME" jars/*.jar --repo "$GITHUB_REPOSITORY" --verify-tag --title "Craftable Slimeball $GITHUB_REF_NAME" --notes "One kelp makes one slimeball. Select one JAR matching your loader and Minecraft version. Archive checks passed. In-game testing pending."
+
+  publish:
+    needs: release
+    uses: ./.github/workflows/publish.yml
+    with:
+      tag: ${{ github.ref_name }}
+      live: true
+    secrets:
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
