@@ -9,6 +9,9 @@ on:
       platform:
         type: choice
         options: [both, modrinth, curseforge]
+      cf_skip:
+        description: Already uploaded CurseForge filenames, comma separated
+        required: false
       only:
         description: Optional exact JAR filename
         required: false
@@ -57,4 +60,5 @@ jobs:
           TOKEN: ${{ secrets[format('{0}_TOKEN', matrix.platform)] }}
           LIVE: ${{ inputs.live }}
           ONLY: ${{ inputs.only }}
+          CF_SKIP: ${{ inputs.cf_skip }}
         run: python3 publish.py

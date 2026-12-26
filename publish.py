@@ -1,4 +1,4 @@
-"""Publish release assets only. No token values or HTTP response bodies in logs."""
+"""Publish release assets only. Report API errors with credentials redacted."""
 import os
 import re
 import time
@@ -67,8 +67,10 @@ def run():
                         changelog=notes, dependencies=[], featured=False, file_parts=['file'],
                         primary_file='file')
         else:
+            if path.name in os.getenv('CF_SKIP', '').split(','):
+                continue
             url = cf+'/projects/1640418/upload-file'
-            data = dict(displayName=title, gameVersions=[versions[mc], versions[label]],
+            data = dict(displayName=title, gameVersions=[versions[mc], versions[label], versions['Server']],
                         changelog=notes, changelogType='text', releaseType='release')
         jobs.append((path, url, data))
     if not jobs and (not modrinth or not list(Path('jars').glob('*.jar'))):
