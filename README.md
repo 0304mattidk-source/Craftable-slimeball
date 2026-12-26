@@ -48,3 +48,10 @@ Run `./gradlew clean build` with Java 21 and Python 3.11+.
 Gradle runs the resource generator and archive checks. Individual JARs
 are in `build/libs` and the bundle is in `build/distributions`.
 CI checks archive contents. Gameplay compatibility needs in-game testing.
+
+## More from 0304mattidk-source
+
+[![0304m on Modrinth](https://img.shields.io/badge/Modrinth-0304m-168346?style=for-the-badge&labelColor=0d1117&logo=modrinth&logoColor=white)](https://modrinth.com/user/0304m)
+[![0304mattidk-source on GitHub](https://img.shields.io/badge/GitHub-0304mattidk--source-51466b?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=white)](https://github.com/0304mattidk-source)
+[![0304m on CurseForge](https://img.shields.io/badge/CurseForge-0304m-c84920?style=for-the-badge&labelColor=0d1117&logo=curseforge&logoColor=white)](https://www.curseforge.com/members/0304m/projects)
+
