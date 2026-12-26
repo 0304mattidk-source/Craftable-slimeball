@@ -1,10 +1,14 @@
+![alt text](https://media.forgecdn.net/attachments/2501/997/craftable-slimeball_title-png.png) ![white line](https://cdn.modrinth.com/data/cached_images/a3f009e93a6b56187d970d2ca77530b7861301f9_0.webp)
 # Craftable Slimeball
-
-<img src="icon.png" width="96" alt="Kelp on a crafting table">
 
 Place **one kelp** anywhere in the crafting grid to get **one slimeball**.
 Dried kelp does not work. No extra libraries are required.
 
+![Modrinth Downloads](https://img.shields.io/modrinth/dt/a7V0SJER?style=for-the-badge&labelColor=0d1117&logo=modrinth&logoColor=white) ![CurseForge Downloads](https://img.shields.io/curseforge/dt/1640418?style=for-the-badge&labelColor=0d1117&color=c84920&logo=curseforge&logoColor=white)
+[![Latest release](https://img.shields.io/github/v/release/0304mattidk-source/Craftable-slimeball?style=for-the-badge&labelColor=0d1117)](https://github.com/0304mattidk-source/Craftable-slimeball/releases)
+[![License](https://img.shields.io/github/license/0304mattidk-source/Craftable-slimeball?style=for-the-badge&labelColor=0d1117)](https://github.com/0304mattidk-source/Craftable-slimeball/blob/main/LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/0304mattidk-source/Craftable-slimeball/total?style=for-the-badge&labelColor=0d1117)](https://github.com/0304mattidk-source/Craftable-slimeball/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/0304mattidk-source/Craftable-slimeball/build.yml?style=for-the-badge&labelColor=0d1117)](https://github.com/0304mattidk-source/Craftable-slimeball/actions)
 ## Downloads · 1.1.0
 
 Choose one JAR for your exact game version and loader. Put it in the
