@@ -37,9 +37,17 @@ def run():
     else:
         session.headers['X-Api-Token'] = token
         catalog = request(cf+'/game/versions')
-        versions = {v['name']: v['id'] for v in catalog}
-        print([v for v in catalog if v['name'] in ('1.18.2','1.16.5','Server','Fabric') or v['id']==9016])
-        print([(v['name'],v['id'],v['gameVersionTypeID']) for v in catalog if v['name'] in ('Forge','NeoForge') or any('-mc'+v['name']+'.jar' in p.name for p in Path('jars').glob('*.jar'))])
+        # Plugin groups 1 and 615 reuse Minecraft version names.
+        groups = {68441, 75208, 70886, 73250, 73407, 75125, 77784,
+                  83806, 86297, 88556, 90730}
+        versions = {}
+        for entry in catalog:
+            if entry['gameVersionTypeID'] in groups:
+                name = entry['name']
+                if name in versions and versions[name] != entry['id']:
+                    versions[name] = None
+                else:
+                    versions[name] = entry['id']
     jobs = []
     for path in sorted(Path('jars').glob('*.jar')):
         match = re.fullmatch(r'craftable-slimeball-([0-9.]+)-(fabric|forge|neoforge)-mc([0-9.]+)\.jar', path.name)
@@ -72,6 +80,8 @@ def run():
         else:
             if path.name in os.getenv('CF_SKIP', '').split(','):
                 continue
+            if not all(versions.get(k) for k in (mc, label, 'Server')):
+                raise ValueError(f'Check CurseForge version groups for {mc} {label}')
             url = cf+'/projects/1640418/upload-file'
             data = dict(displayName=title, gameVersions=[versions[mc], versions[label], versions['Server']],
                         changelog=notes, changelogType='text', releaseType='release')
