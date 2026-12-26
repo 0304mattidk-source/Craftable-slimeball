@@ -1,0 +1,18 @@
+plugins { id 'base' }
+
+def generate = tasks.register('generate', Exec) {
+    commandLine 'python3', 'generate.py'
+}
+
+def jars = tasks.register('jars', Zip) {
+    dependsOn generate
+    from 'build/libs'
+    include '*.jar'
+    archiveFileName = 'craftable-slimeball-all.zip'
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+}
+assemble.dependsOn jars
+check.dependsOn tasks.register('verify', Exec) {
+    dependsOn jars
+    commandLine 'python3', 'generate.py', '--verify'
+}
