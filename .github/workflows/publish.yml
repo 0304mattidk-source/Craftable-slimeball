@@ -13,7 +13,7 @@ on:
         description: Optional exact JAR filename
         required: false
       live:
-        description: Upload as beta (unchecked = preview)
+        description: Publish as release (unchecked = preview)
         type: boolean
         default: false
   workflow_call:
